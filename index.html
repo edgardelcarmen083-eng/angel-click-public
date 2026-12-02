@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANGEL CLICK PUBLIC</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:20px;
+ background:#090914;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{text-align:center;padding:25px 0}
+h1{color:#a78bfa;font-size:34px}
+.sub{color:#bbb}
+.card{
+ max-width:550px;
+ margin:20px auto;
+ padding:22px;
+ border-radius:18px;
+ background:#19192d;
+ border:1px solid #393052;
+}
+input,select{
+ width:100%;
+ padding:15px;
+ margin:10px 0;
+ border:1px solid #51476d;
+ border-radius:10px;
+ background:#0d0d1b;
+ color:white;
+}
+button{
+ width:100%;
+ padding:16px;
+ background:#8755ed;
+ border:0;
+ border-radius:10px;
+ color:white;
+ font-weight:bold;
+ font-size:16px;
+ cursor:pointer;
+}
+button:disabled{opacity:.5}
+.counter{
+ color:#bba5ff;
+ text-align:center;
+ font-size:18px;
+}
+.notice{color:#aaa;font-size:13px;line-height:1.5}
+footer{text-align:center;color:#888;margin:30px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>👼 ANGEL CLICK</h1>
+<p class="sub">PUBLIC AI CLIP MAKER</p>
+<p>Convierte tus videos en clips fácilmente.</p>
+</header>
+
+<div class="card">
+<h2>🎬 Crear clips</h2>
+<p>Pega el enlace de tu video o directo de YouTube.</p>
+
+<input id="youtube" type="url"
+placeholder="https://www.youtube.com/watch?v=..."
+>
+
+<label>Cantidad de clips</label>
+<select id="cantidad">
+<option value="1">1 clip</option>
+<option value="3">3 clips</option>
+<option value="5">5 clips</option>
+</select>
+
+<label>Formato</label>
+<select id="formato">
+<option value="9:16">Vertical 9:16 - TikTok</option>
+<option value="16:9">Horizontal 16:9</option>
+</select>
+
+<button onclick="crear()">GENERAR CLIPS</button>
+
+<p class="counter" id="contador">5 clips gratis diarios</p>
+<p id="mensaje"></p>
+<p class="notice">
+El procesamiento automático se habilitará al conectar
+el servidor. No cierres esta página mientras pruebas.
+</p>
+</div>
+
+<div class="card">
+<h2>📂 Mis clips</h2>
+<div id="resultados">
+<p>Tus clips aparecerán aquí cuando el servidor esté conectado.</p>
+</div>
+</div>
+
+<footer>
+ANGEL CLICK PUBLIC © 2026
+</footer>
+
+<script>
+const MAXIMO = 5;
+const hoy = new Date().toISOString().slice(0,10);
+
+function obtenerUso(){
+ let datos = JSON.parse(localStorage.getItem("angel_click_usage") || "{}");
+ if(datos.fecha !== hoy){
+  datos = {fecha:hoy, usados:0};
+  localStorage.setItem("angel_click_usage",JSON.stringify(datos));
+ }
+ return datos;
+}
+
+function actualizar(){
+ const datos = obtenerUso();
+ document.getElementById("contador").textContent =
+ (MAXIMO-datos.usados)+" clips gratis restantes hoy";
+}
+ 
+function crear(){
+ const url=document.getElementById("youtube").value.trim();
+ const cantidad=Number(document.getElementById("cantidad").value);
+ const mensaje=document.getElementById("mensaje");
+ const datos=obtenerUso();
+
+ if(!/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(url)){
+  mensaje.textContent="Introduce un enlace válido de YouTube.";
+  return;
+ }
+
+ if(datos.usados+cantidad>MAXIMO){
+  mensaje.textContent="Has alcanzado tu límite diario de clips.";
+  return;
+ }
+
+ mensaje.textContent="La interfaz está lista. Falta conectar el motor de procesamiento.";
+}
+
+actualizar();
+</script>
+</body>
+  </html>
+  
